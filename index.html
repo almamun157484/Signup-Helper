@@ -86,6 +86,18 @@ ul{list-style:none;margin:14px 0 0;padding:0}
 <div class="row"><input id="saveUser" placeholder="ইউজারনেম" autocapitalize="off" spellcheck="false"><button id="save" class="primary">সেভ</button></div>
 <ul id="list"></ul>
 </section>
+<section class="step" id="install">
+<div class="num">৪</div>
+<h2>Tampermonkey-তে ইনস্টল করুন</h2>
+<label>১) আগে এক্সটেনশন নিন (একবারই লাগবে)</label>
+<div class="actions"><a class="btn" href="https://addons.mozilla.org/firefox/addon/tampermonkey/" target="_blank" rel="noopener noreferrer">Tampermonkey ↗</a><a class="btn" href="https://addons.mozilla.org/firefox/addon/violentmonkey/" target="_blank" rel="noopener noreferrer">Violentmonkey ↗</a></div>
+<label>২) তারপর স্ক্রিপ্ট ইনস্টল করুন</label>
+<div class="actions"><a class="btn primary" href="https://almamun157484.github.io/Signup-Helper/Signup-Helper.user.js">⬇ স্ক্রিপ্ট ইনস্টল করুন</a></div>
+<div class="hint">বাটনে চাপলে Tampermonkey-র ইনস্টল পেজ খুলবে, সেখানে <b>Install</b> চাপুন।</div>
+<label>৩) ইনস্টল পেজ না এলে</label>
+<div class="actions"><button id="copyscript">📋 পুরো স্ক্রিপ্ট এক চাপে কপি</button></div>
+<div class="hint">কপির পর: Tampermonkey খুলে নতুন স্ক্রিপ্ট (+) চাপুন, ঘরের সব লেখা মুছে আঙুল চেপে ধরে <b>Paste</b> করুন, তারপর <b>Save</b>।</div>
+</section>
 <p class="foot">ইমেইল ও ইউজারনেম শুধু এই ব্রাউজারে সেভ থাকে।</p>
 </main>
 <div class="toast" id="toast"></div>
@@ -160,6 +172,9 @@ $("go").addEventListener("click",e=>{
  window.open("https://github.com/signup"+(q?"?"+q:""),"_blank","noopener");
  try{navigator.clipboard.writeText($("pass").value).then(()=>toast("পাসওয়ার্ড কপি হয়েছে, GitHub-এ পেস্ট করুন"),()=>toast("পাসওয়ার্ড নিজে কপি করুন"))}catch(_){toast("পাসওয়ার্ড নিজে কপি করুন")}
 });
+let scriptText="";
+fetch("Signup-Helper.user.js").then(r=>r.ok?r.text():Promise.reject()).then(t=>{scriptText=t}).catch(()=>{});
+$("copyscript").onclick=()=>{if(!scriptText){toast("স্ক্রিপ্ট লোড হয়নি, পেজ রিফ্রেশ করুন");return}copy(scriptText)};
 $("pass").value=genPass();
 updateUser();render();
 </script>
