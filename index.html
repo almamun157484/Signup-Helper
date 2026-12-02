@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub অ্যাকাউন্ট হেল্পার</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f1ff;--bg2:#e6fbf3;--card:rgba(255,255,255,.78);--text:#1b1633;--muted:#6b6784;--line:rgba(110,90,200,.18);--p1:#6d4aff;--p2:#00c28a;--onp:#fff;--input:rgba(255,255,255,.9);--shadow:0 10px 30px rgba(80,60,180,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b1f;--bg2:#06201a;--card:rgba(28,24,52,.72);--text:#f0edff;--muted:#a19cc0;--line:rgba(160,140,255,.2);--p1:#8f73ff;--p2:#2ee6a8;--input:rgba(10,8,25,.7);--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e0b1f;--bg2:#06201a;--card:rgba(28,24,52,.72);--text:#f0edff;--muted:#a19cc0;--line:rgba(160,140,255,.2);--p1:#8f73ff;--p2:#2ee6a8;--input:rgba(10,8,25,.7);--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:"Hind Siliguri",system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.6;
+background:radial-gradient(60rem 40rem at 90% -10%,color-mix(in srgb,var(--p1) 28%,transparent),transparent 60%),radial-gradient(50rem 36rem at -10% 110%,color-mix(in srgb,var(--p2) 25%,transparent),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed}
+main{max-width:600px;margin:0 auto;padding:28px 16px 48px}
+.hero{text-align:center;margin-bottom:26px}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:var(--shadow);transform:rotate(-6deg)}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px;font-weight:700;background:linear-gradient(90deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0}
+.step{position:relative;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:20px 18px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.num{position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:var(--onp);background:linear-gradient(135deg,var(--p1),var(--p2))}
+h2{font-size:1.1rem;margin:4px 0 10px;font-weight:600}
+label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 5px;font-weight:500}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--text);font:inherit;font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--p1);box-shadow:0 0 0 3px color-mix(in srgb,var(--p1) 22%,transparent)}
+input[readonly]{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem}
+button,a.btn{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,box-shadow .12s}
+button:active,a.btn:active{transform:scale(.97)}
+button.primary,a.primary{border:0;color:var(--onp);font-weight:600;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 6px 16px color-mix(in srgb,var(--p1) 35%,transparent)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:5px;min-height:1.1em}
+ol{margin:0;padding-left:20px;color:var(--muted)}
+ol li{margin:3px 0}
+ul{list-style:none;margin:14px 0 0;padding:0}
+.acc{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--input);margin-bottom:10px}
+.acc .l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.acc a.link{color:var(--p1);font-weight:600;word-break:break-all;text-decoration:none}
+.acc .em{font-size:.78rem;color:var(--muted)}
+.small{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.empty{color:var(--muted);font-size:.9rem;text-align:center;padding:6px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:8px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle;margin-left:6px}.badge.ok{color:var(--onp);border:0;background:linear-gradient(135deg,var(--p1),var(--p2))}
+ol a,.hint a{color:var(--p1)}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="logo">🐙</div>
+<h1>GitHub অ্যাকাউন্ট হেল্পার</h1>
+<p class="sub">ইমেইল দিন, বাকিটা সাজানো পাবেন।</p>
+</header>
+
+<section class="step">
+<div class="num">১</div>
+<h2>তথ্য তৈরি করুন</h2>
+<label for="email">ইমেইল</label>
+<div class="row"><input id="email" type="email" placeholder="yourname@gmail.com" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-copy="email">কপি</button></div>
+<label for="user">ইউজারনেম (ইমেইলের @ এর আগের অংশ)</label>
+<div class="row"><input id="user" readonly placeholder="ইমেইল দিলে এখানে আসবে"><button data-copy="user">কপি</button></div>
+<div class="hint" id="uhint"></div>
+<label for="pass">পাসওয়ার্ড (র‍্যান্ডম, রিফ্রেশে বদলায়)</label>
+<div class="row"><input id="pass" readonly><button data-copy="pass">কপি</button></div>
+<div class="actions"><button id="regen">🔄 নতুন পাসওয়ার্ড</button></div>
+</section>
+
+<section class="step">
+<div class="num">২</div>
+<h2>GitHub-এ সাইন আপ</h2>
+<ol>
+<li>নিচের বাটনে চাপুন, GitHub সাইন আপ পেজ খুলবে।</li>
+<li>ইমেইল ও ইউজারনেম বসানো অবস্থায় আসার চেষ্টা করবে। না এলে ঘরে পেস্ট করুন।</li><li>পাসওয়ার্ড আপনা থেকেই কপি হয়ে যাবে, শুধু পাসওয়ার্ড ঘরে পেস্ট (Ctrl+V) করুন।</li>
+<li>Gmail-এ আসা কোড বসিয়ে অ্যাকাউন্ট তৈরি শেষ করুন।</li>
+</ol>
+<div class="actions"><a id="go" class="btn primary" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Sign up খুলুন ↗</a></div>
+<div class="hint">স্ক্রিপ্ট ইনস্টল থাকলে ইমেইল, ইউজারনেম ও পাসওয়ার্ড তিনটাই GitHub-এ নিজে বসে যাবে (ধাপ ৪ দেখুন)। পাসওয়ার্ড এই সাইটে সেভ হয় না, তাই সাইন আপের আগেই কোথাও রেখে দিন।</div>
+</section>
+
+<section class="step">
+<div class="num">৩</div>
+<h2>অ্যাকাউন্ট সেভ ও প্রোফাইল লিংক</h2>
+<label for="saveUser">GitHub ইউজারনেম</label>
+<div class="row"><input id="saveUser" placeholder="ইউজারনেম" autocapitalize="off" spellcheck="false"><button id="save" class="primary">সেভ</button></div>
+<ul id="list"></ul>
+</section>
+<section class="step" id="install">
+<div class="num">৪</div>
+<h2>ব্রাউজার-স্ক্রিপ্ট <span class="badge" id="inst">যাচাই হচ্ছে</span></h2>
+<ol>
+<li><b>একবার</b> <a href="https://addons.mozilla.org/firefox/addon/tampermonkey/" target="_blank" rel="noopener noreferrer">Tampermonkey ইনস্টল করুন</a>, তারপর <a href="https://almamun157484.github.io/Signup-Helper/Signup-Helper.user.js">এই স্ক্রিপ্টটি ইনস্টল করুন</a> এবং পেজ রিফ্রেশ করুন।</li>
+<li>ওপরে "✓ ইনস্টল আছে" দেখালে ধাপ ২-এর বাটনে চাপুন। GitHub খুলবে, ইমেইল, ইউজারনেম ও পাসওয়ার্ড সব একবারেই বসবে।</li>
+</ol>
+<div class="hint">মোবাইলের Chrome-এ এক্সটেনশন চলে না; Firefox বা Kiwi Browser ব্যবহার করুন।</div>
+</section>
+<p class="foot">ইমেইল ও ইউজারনেম শুধু এই ব্রাউজারে সেভ থাকে।</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1600)}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text)}
+ catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
+ toast("কপি হয়েছে ✓");
+}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function genPass(){
+ const sets=["abcdefghijkmnopqrstuvwxyz","ABCDEFGHJKLMNPQRSTUVWXYZ","23456789","!@#$%^&*-_"];
+ const all=sets.join("");
+ const c=sets.map(s=>s[rnd(s.length)]);
+ while(c.length<18)c.push(all[rnd(all.length)]);
+ for(let i=c.length-1;i>0;i--){const j=rnd(i+1);[c[i],c[j]]=[c[j],c[i]]}
+ return c.join("");
+}
+function userFromEmail(email){
+ const local=email.split("@")[0].trim();
+ const u=local.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,39).replace(/-+$/,"");
+ return {local,u};
+}
+function updateUser(){
+ const {local,u}=userFromEmail($("email").value);
+ $("user").value=u;
+ $("saveUser").value=u;
+ $("uhint").textContent=(local&&u!==local)?"GitHub-এর নিয়ম অনুযায়ী কিছু চিহ্ন - দিয়ে বদলানো হয়েছে।":"";
+}
+$("email").addEventListener("input",updateUser);
+$("regen").onclick=()=>{$("pass").value=genPass();toast("নতুন পাসওয়ার্ড তৈরি হয়েছে")};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{
+ const v=$(b.dataset.copy).value;
+ if(!v){toast("আগে ইমেইল দিন");return}
+ copy(v);
+});
+function load(){try{return JSON.parse(localStorage.getItem("ghAccounts")||"[]")}catch(e){return[]}}
+function store(l){try{localStorage.setItem("ghAccounts",JSON.stringify(l))}catch(e){}}
+let accounts=load();
+function render(){
+ const ul=$("list");ul.innerHTML="";
+ if(!accounts.length){const li=document.createElement("li");li.className="empty";li.textContent="এখনও কোনো অ্যাকাউন্ট সেভ করা হয়নি।";ul.appendChild(li);return}
+ accounts.forEach((a,i)=>{
+  const url="https://github.com/"+a.user;
+  const li=document.createElement("li");li.className="acc";
+  const row=document.createElement("div");row.className="l";
+  const left=document.createElement("div");
+  const link=document.createElement("a");link.className="link";link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="github.com/"+a.user;
+  left.appendChild(link);
+  if(a.email){const s=document.createElement("div");s.className="em";s.textContent=a.email;left.appendChild(s)}
+  const acts=document.createElement("div");acts.style.display="flex";acts.style.gap="6px";
+  const cp=document.createElement("button");cp.className="small primary";cp.textContent="লিংক কপি";cp.onclick=()=>copy(url);
+  const del=document.createElement("button");del.className="small";del.textContent="মুছুন";del.onclick=()=>{accounts.splice(i,1);store(accounts);render()};
+  acts.append(cp,del);row.append(left,acts);li.appendChild(row);ul.appendChild(li);
+ });
+}
+$("save").onclick=()=>{
+ const u=$("saveUser").value.trim();
+ if(!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(u)){toast("ইউজারনেম সঠিক নয়");return}
+ accounts.unshift({user:u,email:$("email").value.trim()});
+ store(accounts);render();toast("সেভ হয়েছে ✓");
+};
+$("go").addEventListener("click",e=>{
+ e.preventDefault();
+ const p=new URLSearchParams();
+ const em=$("email").value.trim(),us=$("user").value;
+ if(em)p.set("user_email",em);
+ if(us)p.set("user_login",us);
+ const q=p.toString();
+ const hasScript=document.documentElement.getAttribute("data-signup-helper")==="1";
+ let url="https://github.com/signup"+(q?"?"+q:"");
+ if(hasScript)url+="#pw="+encodeURIComponent($("pass").value);
+ window.open(url,"_blank","noopener");
+ try{navigator.clipboard.writeText($("pass").value).then(()=>toast(hasScript?"স্ক্রিপ্ট সব ঘর ভরে দেবে ✓":"পাসওয়ার্ড কপি হয়েছে, GitHub-এ পেস্ট করুন"),()=>toast("পাসওয়ার্ড নিজে কপি করুন"))}catch(_){toast("পাসওয়ার্ড নিজে কপি করুন")}
+});
+function chk(){const ok=document.documentElement.getAttribute("data-signup-helper")==="1";const b=$("inst");b.textContent=ok?"✓ ইনস্টল আছে":"ইনস্টল নেই";b.classList.toggle("ok",ok)}
+setTimeout(chk,1200);setTimeout(chk,3500);
+$("pass").value=genPass();
+updateUser();render();
+</script>
+</body>
+</html>
